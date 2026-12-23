@@ -99,7 +99,7 @@ final class PhoneDataWifiConfigTests: XCTestCase {
         return section(name, "uplink", index: index, options)
     }
 
-    private let hotspotName = "My iPhone"
+    private let hotspotName = "Nphil's iPhone"
 
     private func phoneUplink(index: Int = 2) -> Entry {
         uplink(
@@ -158,7 +158,7 @@ final class PhoneDataWifiConfigTests: XCTestCase {
         #"{"data": {"travelmate_status": "\#(status)", "station_id": "\#(station)", "station_subnet": "172.20.10.0/28 (lan: 192.168.1.0/24)"}}"#
     }
 
-    private let phoneStation = "radio1/My iPhone/FE:4D:3A:91:2C:07"
+    private let phoneStation = "radio1/Nphil's iPhone/FE:4D:3A:91:2C:07"
 
     private func wifiState(
         network: JSONValue? = nil, wan: [String] = ["wan", "phone_wifi"],
@@ -606,7 +606,7 @@ final class PhoneDataWifiConfigTests: XCTestCase {
             wifiUp: true, statusFile: statusFile("connected, net ok/72", station: phoneStation))
         XCTAssertTrue(state.travelmateInstalled)
         XCTAssertTrue(state.wifiConfigured)
-        XCTAssertEqual(state.wifiSSID, "My iPhone")
+        XCTAssertEqual(state.wifiSSID, "Nphil's iPhone")
         XCTAssertEqual(state.wifiPhonePublicKey, "PHONEPUB=")
         XCTAssertTrue(state.wifiTunnelUp)
         XCTAssertTrue(state.wifiUplinkActive)
@@ -683,9 +683,9 @@ final class PhoneDataWifiConfigTests: XCTestCase {
         XCTAssertFalse(active("processing", station: phoneStation))
         XCTAssertFalse(active("connected, net ok/72", station: "radio0/Hotel/DE:AD:BE:EF:10:01"))
         // The same name on the other radio is another saved network.
-        XCTAssertFalse(active("connected, net ok/72", station: "radio0/My iPhone/FE:4D:3A:91:2C:07"))
+        XCTAssertFalse(active("connected, net ok/72", station: "radio0/Nphil's iPhone/FE:4D:3A:91:2C:07"))
         // A status that doesn't say which radio can't rule the saved one out.
-        XCTAssertTrue(active("connected, net ok/72", station: "-/My iPhone/-"))
+        XCTAssertTrue(active("connected, net ok/72", station: "-/Nphil's iPhone/-"))
         XCTAssertFalse(active("connected, net ok/72", station: "-/-/-"))
     }
 
@@ -762,16 +762,16 @@ final class PhoneDataWifiConfigTests: XCTestCase {
     func testHotspotsListLikelyIPhonesFirstThenTheStrongest() {
         let hotspots = Config.hotspots(from: [
             scan("Hotel", "radio0", -50, band: 2),
-            scan("My iPhone", "radio1", -60),
+            scan("Nphil's iPhone", "radio1", -60),
             scan("Cafe", "radio1", -40, encryption: "none"),
             scan("iphone de Marie", "radio0", -70, band: 2),
             scan("Mystery", "radio0", 0, band: 0),
-            scan("My iPhone", "radio0", -80, band: 2),
+            scan("Nphil's iPhone", "radio0", -80, band: 2),
         ])
         XCTAssertEqual(
             hotspots.map { "\($0.ssid)|\($0.device)" },
             [
-                "My iPhone|radio1", "iphone de Marie|radio0", "My iPhone|radio0",
+                "Nphil's iPhone|radio1", "iphone de Marie|radio0", "Nphil's iPhone|radio0",
                 "Cafe|radio1", "Hotel|radio0", "Mystery|radio0",
             ])
         XCTAssertEqual(hotspots.map(\.looksLikeIPhone), [true, true, true, false, false, false])
@@ -779,16 +779,16 @@ final class PhoneDataWifiConfigTests: XCTestCase {
 
     func testAHotspotKeepsItsStrongestSignalPerRadioAndHiddenNetworksAreLeftOut() {
         let hotspots = Config.hotspots(from: [
-            scan("My iPhone", "radio1", -60),
+            scan("Nphil's iPhone", "radio1", -60),
             scan("", "radio1", -30),
-            scan("My iPhone", "radio1", -45),
-            scan("My iPhone", "radio1", -70),
+            scan("Nphil's iPhone", "radio1", -45),
+            scan("Nphil's iPhone", "radio1", -70),
         ])
         XCTAssertEqual(
             hotspots,
             [
                 PhoneDataHotspot(
-                    ssid: "My iPhone", device: "radio1", encryption: "psk2", signal: -45,
+                    ssid: "Nphil's iPhone", device: "radio1", encryption: "psk2", signal: -45,
                     band: "5 GHz")
             ])
     }
@@ -806,7 +806,7 @@ final class PhoneDataWifiConfigTests: XCTestCase {
             PhoneDataHotspot(ssid: name, device: "radio0", encryption: "psk2", signal: nil, band: nil)
                 .looksLikeIPhone
         }
-        XCTAssertTrue(looksLike("My iPhone"))
+        XCTAssertTrue(looksLike("Nphil's iPhone"))
         XCTAssertTrue(looksLike("IPHONE 15"))
         XCTAssertTrue(looksLike("Marie's iphone"))
         XCTAssertFalse(looksLike("Galaxy S24"))

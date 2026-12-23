@@ -8,7 +8,7 @@ import XCTest
 /// staged and in which order, and what the state reads back afterwards.
 final class PhoneDataWifiFlowTests: XCTestCase {
 
-    private let hotspotName = "My iPhone"
+    private let hotspotName = "Nphil's iPhone"
 
     private let keys = PhoneDataRouterKeys(
         routerPrivateKey: "ROUTERPRIV=", routerAddress: "10.7.0.3", phonePublicKey: "PHONEPUB=")

@@ -84,7 +84,7 @@ struct PhoneDataHotspot: Equatable, Sendable {
     /// "2.4 GHz", "5 GHz"; nil when unknown.
     let band: String?
 
-    /// An iPhone names its hotspot after its owner's iPhone ("My iPhone") until renamed.
+    /// An iPhone names its hotspot after its owner's iPhone ("Nphil's iPhone") until renamed.
     var looksLikeIPhone: Bool { ssid.localizedCaseInsensitiveContains("iphone") }
 }
 

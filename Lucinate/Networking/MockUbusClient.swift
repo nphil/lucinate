@@ -1113,7 +1113,7 @@ actor MockUbusClient: UbusCalling {
             entries = [
                 // The iPhone's Personal Hotspot, for Phone Data's Wi-Fi setup.
                 scanEntry(
-                    ssid: "My iPhone", bssid: "FE:4D:3A:91:2C:07", band: 5,
+                    ssid: "Nphil's iPhone", bssid: "FE:4D:3A:91:2C:07", band: 5,
                     channel: 157, signal: -38, quality: 66, security: .saeMixed),
                 scanEntry(
                     ssid: "Hotel-Aurora-Guest-5G", bssid: "DE:AD:BE:EF:20:02", band: 5,
